@@ -45,6 +45,4 @@ npm start        # http://localhost:3000
 Telas fora do papel retornam 403 e não aparecem no menu.
 
 ## Próximas etapas
-1. Supabase: trocar `src/db.js` por `DATABASE_URL` (postgres + SSL) e instalar `pg`/`pg-hstore`.
-2. Pure CSS nas views.
-3. App React listando uma tabela (exigirá uma rota JSON + CORS).
+1. Supabase, Pure CSS e o React.
