@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1>Meu carrinho <small>#<%= carrinho.id %></small></h1>
+<% if (!itens.length) { %>
+  <p>Seu carrinho está vazio. <a href="/loja">Ir para a loja</a></p>
+<% } else { %>
+<div><table border="1" cellpadding="4">
+  <thead><tr><th>Produto</th><th>Marca</th><th>Detalhe</th><th>Preço</th><th></th></tr></thead>
+  <tbody>
+  <% itens.forEach(function(i){ %>
+    <tr><td><%= i.nome %></td><td><%= i.marca %></td><td><%= i.info %></td><td><%= brl(i.preco) %></td>
+    <td><form method="post" action="/carrinho/remover/<%= i.tipo %>/<%= i.id %>"><button type="submit">Remover</button></form></td></tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<p>Total: <strong><%= brl(total) %></strong></p>
+<p>Descontos de eventos aparecem na página de cada promoção.</p>
+<% } %>
+<%- include('partials/footer') %>

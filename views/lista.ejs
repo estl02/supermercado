@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<div>
+  <h1><%= r.plural %></h1>
+  <% if (pode('criar')) { %><a href="/<%= r.slug %>/novo">Novo <%= r.singular.toLowerCase() %></a><% } %>
+</div>
+<% if (!linhas.length) { %>
+  <p>Nenhum registro ainda.<% if (pode('criar')) { %> Use o botão acima para cadastrar.<% } %></p>
+<% } else { %>
+<div>
+<table border="1" cellpadding="4">
+  <thead><tr>
+    <th>ID</th>
+    <% colunas.forEach(function(f){ %><th><%= f.label %></th><% }) %>
+    <% (r.extras || []).forEach(function(x){ %><th><%= x.label %></th><% }) %>
+    <th>Ações</th>
+  </tr></thead>
+  <tbody>
+  <% linhas.forEach(function(l){ %>
+    <tr>
+      <td><%= l.id %></td>
+      <% colunas.forEach(function(f){ %><td><%= celula(f, l) %></td><% }) %>
+      <% (r.extras || []).forEach(function(x){ %><td><%= x.fn(l) %></td><% }) %>
+      <td>
+        <% if (pode('editar')) { %><a href="/<%= r.slug %>/<%= l.id %>/editar">Editar</a><% } %>
+        <% if (pode('excluir')) { %>
+        <form method="post" action="/<%= r.slug %>/<%= l.id %>/excluir" data-confirmar="Excluir este registro?">
+          <button type="submit">Excluir</button>
+        </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

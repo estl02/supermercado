@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<h1>Olá, <%= usuario.nome %></h1>
+<p>Você está logado como <strong><%= usuario.papel %></strong>. Escolha uma área no menu:</p>
+<div>
+  <% menu.itens.concat(menu.gestao).forEach(function(i){ %>
+    <div><a href="<%= i.href %>"><%= i.texto %></a></div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

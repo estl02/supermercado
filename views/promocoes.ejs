@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<h1>Promoções</h1>
+<% if (!eventos.length) { %><p>Nenhum evento cadastrado.</p><% } %>
+<div>
+<% eventos.forEach(function(e){ %>
+  <div><a href="/promocoes/<%= e.id %>">
+    <strong><%= e.nome %></strong>
+    <span><%= e.data %> · <%= Number(e.desconto) %>% de desconto</span>
+    <% if (e.exclusivo) { %><em>Exclusivo para clientes parceiros</em><% } %>
+  </a></div>
+<% }) %>
+</div>
+<%- include('partials/footer') %>

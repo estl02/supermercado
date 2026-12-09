@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<h1>Loja</h1>
+<p>Produtos disponíveis (em estoque e dentro da validade).</p>
+<% grupos.forEach(function(g){ %>
+  <h2><%= g.titulo %></h2>
+  <% if (!g.itens.length) { %><p>Nada disponível nesta categoria.</p><% } else { %>
+  <div><table border="1" cellpadding="4">
+    <thead><tr><th>Produto</th><th>Marca</th><th>Detalhe</th><th>Validade</th><th>Preço</th><th></th></tr></thead>
+    <tbody>
+    <% g.itens.forEach(function(i){ %>
+      <tr>
+        <td><%= i.nome %></td><td><%= i.marca %></td><td><%= detalhe(g.tipo, i) %></td><td><%= i.dataValidade %></td><td><%= brl(i.preco) %></td>
+        <td><form method="post" action="/loja/adicionar/<%= g.tipo %>/<%= i.id %>"><button type="submit">Adicionar ao carrinho</button></form></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+  <% } %>
+<% }) %>
+<%- include('partials/footer') %>

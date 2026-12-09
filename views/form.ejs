@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<h1><%= editando ? 'Editar' : 'Novo' %> <%= r.singular.toLowerCase() %></h1>
+<% if (erros.length) { %><div><ul><% erros.forEach(function(e){ %><li><%= e %></li><% }) %></ul></div><% } %>
+<form method="post" action="/<%= r.slug %><%= editando ? '/' + id : '' %>">
+  <% campos.forEach(function(f){
+       var v = valores[f.name];
+       var obrig = f.required && !(f.type === 'password' && editando); %>
+    <div>
+    <% if (f.type === 'checkbox') { %>
+      <label><input type="checkbox" name="<%= f.name %>" <%= (v === true || v === 'on') ? 'checked' : '' %>> <%= f.label %></label>
+    <% } else { %>
+      <label for="<%= f.name %>"><%= f.label %><%= obrig ? ' *' : '' %></label>
+      <% if (f.type === 'select') { %>
+        <select id="<%= f.name %>" name="<%= f.name %>" <%= obrig ? 'required' : '' %>>
+          <option value="">Selecione…</option>
+          <% f.options.forEach(function(o){ %><option value="<%= o %>" <%= String(v) === o ? 'selected' : '' %>><%= o %></option><% }) %>
+        </select>
+      <% } else if (f.type === 'ref') { %>
+        <select id="<%= f.name %>" name="<%= f.name %>" <%= obrig ? 'required' : '' %>>
+          <option value="">Selecione…</option>
+          <% (refs[f.name] || []).forEach(function(o){ %><option value="<%= o.value %>" <%= String(v) === o.value ? 'selected' : '' %>><%= o.label %></option><% }) %>
+        </select>
+      <% } else if (f.type === 'multiref') { var sel = v || []; %>
+        <select id="<%= f.name %>" name="<%= f.name %>" multiple size="6">
+          <% (refs[f.name] || []).forEach(function(o){ %><option value="<%= o.value %>" <%= sel.indexOf(o.value) >= 0 ? 'selected' : '' %>><%= o.label %></option><% }) %>
+        </select>
+        <span>Segure Ctrl (ou Cmd) para marcar vários.</span>
+      <% } else { %>
+        <input id="<%= f.name %>" name="<%= f.name %>" type="<%= f.type %>"
+          value="<%= f.type === 'password' ? '' : (v === null || v === undefined ? '' : v) %>"
+          <% if (f.step) { %>step="<%= f.step %>"<% } %> <% if (f.min) { %>min="<%= f.min %>"<% } %> <% if (f.max) { %>max="<%= f.max %>"<% } %>
+          <%= obrig ? 'required' : '' %> <%= f.type === 'password' ? 'autocomplete=new-password' : '' %>>
+      <% } %>
+      <% if (f.ajuda) { %><span><%= f.ajuda %></span><% } %>
+    <% } %>
+    </div>
+  <% }) %>
+  <div>
+    <button type="submit">Salvar</button>
+    <a href="/<%= r.slug %>">Cancelar</a>
+  </div>
+</form>
+<%- include('partials/footer') %>

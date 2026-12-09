@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof titulo !== 'undefined' ? titulo + ' - ' : '' %>SuperOnline</title>
+</head>
+<body>
+<header>
+  <a href="/"><strong>SuperOnline</strong></a>
+  <% if (usuario) { %>
+  <nav>
+    <ul>
+      <% menu.itens.forEach(function(i){ %><li><a href="<%= i.href %>"><%= i.texto %></a></li><% }) %>
+      <% if (menu.gestao.length) { %>
+      <li>Gestão:
+        <ul>
+          <% menu.gestao.forEach(function(i){ %><li><a href="<%= i.href %>"><%= i.texto %></a></li><% }) %>
+        </ul>
+      </li>
+      <% } %>
+    </ul>
+  </nav>
+  <form method="post" action="/logout">
+    Logado: <%= usuario.nome %> (<%= usuario.papel %>)
+    <button type="submit">Sair</button>
+  </form>
+  <% } %>
+  <hr>
+</header>
+<main>
+<% if (msg) { %><p><strong>Aviso:</strong> <%= msg %></p><% } %>
